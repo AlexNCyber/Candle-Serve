@@ -23,15 +23,6 @@ curl localhost:8080/v1/embeddings -H 'content-type: application/json' \
 Because `/v1/embeddings` is OpenAI-compatible, the official SDKs work against it unchanged. The
 Python client requests `base64` by default, which is why the server supports it:
 
-```python
-from openai import OpenAI
-client = OpenAI(base_url="http://localhost:8080/v1", api_key="unused")
-client.embeddings.create(model="minilm", input=["hello"]).data[0].embedding
-```
-
-Errors use the OpenAI shape (`{"error": {"message", "type"}}`). When the queue is full the server
-returns `503` with `Retry-After: 1` rather than letting latency grow without bound.
-
 ## How it works
 
 ```
