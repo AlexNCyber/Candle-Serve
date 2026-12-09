@@ -1,0 +1,4 @@
+target/
+/tiny*/
+/minilm*/
+/model/
